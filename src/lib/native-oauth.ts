@@ -3,15 +3,29 @@ import { APP_SERVER_ORIGIN } from "@/lib/native-rpc";
 
 export const NATIVE_OAUTH_SCHEME = "com.funtok.app";
 export const NATIVE_OAUTH_RETURN_URL = `${APP_SERVER_ORIGIN}/native-auth-callback`;
+const NATIVE_OAUTH_PREFIX = `${NATIVE_OAUTH_SCHEME}://oauth-callback`;
 
 export type OAuthTokens = { access_token: string; refresh_token: string };
+
+/**
+ * Split a URL into its query and fragment by hand.
+ * Older Android WebViews (before Chrome 130) don't parse custom-scheme links
+ * like com.funtok.app://oauth-callback?... correctly with `new URL`, so we never rely on it here.
+ */
+function paramsFromUrl(rawUrl: string): [URLSearchParams, URLSearchParams] {
+  const text = String(rawUrl || "");
+  const hashAt = text.indexOf("#");
+  const beforeHash = hashAt >= 0 ? text.slice(0, hashAt) : text;
+  const hash = hashAt >= 0 ? text.slice(hashAt + 1) : "";
+  const queryAt = beforeHash.indexOf("?");
+  const query = queryAt >= 0 ? beforeHash.slice(queryAt + 1) : "";
+  return [new URLSearchParams(query), new URLSearchParams(hash)];
+}
 
 /** Read tokens from either the query string or the URL fragment. */
 export function oauthTokensFromUrl(rawUrl: string): OAuthTokens | null {
   try {
-    const url = new URL(rawUrl);
-    const query = url.searchParams;
-    const fragment = new URLSearchParams(url.hash.replace(/^#/, ""));
+    const [query, fragment] = paramsFromUrl(rawUrl);
     const accessToken = query.get("access_token") ?? fragment.get("access_token");
     const refreshToken = query.get("refresh_token") ?? fragment.get("refresh_token");
     return accessToken && refreshToken ? { access_token: accessToken, refresh_token: refreshToken } : null;
@@ -21,13 +35,11 @@ export function oauthTokensFromUrl(rawUrl: string): OAuthTokens | null {
 }
 
 export function nativeOAuthTokensFromDeepLink(rawUrl: string): OAuthTokens | null {
-  try {
-    const url = new URL(rawUrl);
-    if (url.protocol !== `${NATIVE_OAUTH_SCHEME}:` || url.host !== "oauth-callback") return null;
-    return oauthTokensFromUrl(rawUrl);
-  } catch {
-    return null;
-  }
+  const text = String(rawUrl || "").trim();
+  if (text.slice(0, NATIVE_OAUTH_PREFIX.length).toLowerCase() !== NATIVE_OAUTH_PREFIX) return null;
+  const next = text.charAt(NATIVE_OAUTH_PREFIX.length);
+  if (next && next !== "?" && next !== "#" && next !== "/") return null;
+  return oauthTokensFromUrl(text);
 }
 
 export function buildNativeOAuthDeepLink(tokens: OAuthTokens): string {
@@ -35,7 +47,7 @@ export function buildNativeOAuthDeepLink(tokens: OAuthTokens): string {
     access_token: tokens.access_token,
     refresh_token: tokens.refresh_token,
   });
-  return `${NATIVE_OAUTH_SCHEME}://oauth-callback?${params.toString()}`;
+  return `${NATIVE_OAUTH_PREFIX}?${params.toString()}`;
 }
 
 /** Confirmation links opened from Android return through the published callback. */
@@ -50,10 +62,16 @@ export function nativeGoogleBrokerUrl(state: string): string {
   return url.href;
 }
 
+function randomState(): string {
+  const c = typeof crypto !== "undefined" ? (crypto as Crypto & { randomUUID?: () => string }) : undefined;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+}
+
 export async function signInWithNativeGoogle(): Promise<{ error: Error | null }> {
   try {
     const { Browser } = await import("@capacitor/browser");
-    await Browser.open({ url: nativeGoogleBrokerUrl(crypto.randomUUID()) });
+    await Browser.open({ url: nativeGoogleBrokerUrl(randomState()) });
     return { error: null };
   } catch (error) {
     return { error: error instanceof Error ? error : new Error("Couldn't open Google sign-in") };
@@ -76,8 +94,12 @@ export function registerNativeOAuthListener({ onSignedIn, onError }: NativeOAuth
     const tokens = nativeOAuthTokensFromDeepLink(rawUrl);
     if (!tokens) return;
     consumed.add(rawUrl);
-    const { Browser } = await import("@capacitor/browser");
-    await Browser.close().catch(() => undefined);
+    try {
+      const { Browser } = await import("@capacitor/browser");
+      await Browser.close().catch(() => undefined);
+    } catch {
+      // Closing the browser is optional; keep signing in.
+    }
     const { error } = await supabase.auth.setSession(tokens);
     if (!active) return;
     if (error) onError("Couldn't finish sign-in. Please try again.");
