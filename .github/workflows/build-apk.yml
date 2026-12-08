@@ -327,13 +327,13 @@ jobs:
 
           export default config;
           CAPEOF
-          npm install --no-save --legacy-peer-deps --no-audit --no-fund "@capacitor/core@^8" "@capacitor/cli@^8" "@capacitor/app@^8" "@capacitor/browser@^8" "@capacitor/splash-screen@^8" "@capacitor-community/admob@^8"
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund "@capacitor/core@^8" "@capacitor/cli@^8" "@capacitor/app@^8" "@capacitor/browser@^8" "@capacitor/splash-screen@^8" "@capacitor-community/admob@^8" "@capacitor/android@^8"
           node -p "'Capacitor ' + require('@capacitor/core/package.json').version"
 
       - name: Add Android platform
         run: |
-          CAP_VERSION=$(node -p "require('@capacitor/core/package.json').version")
-          npm install --no-save --legacy-peer-deps --no-audit --no-fund "@capacitor/android@$CAP_VERSION"
+          for p in core cli android app browser splash-screen; do echo "@capacitor/$p $(node -p "require('@capacitor/$p/package.json').version")"; done
+          node -e "for (const p of ['core','cli','android','app','browser','splash-screen']) { if (!require('@capacitor/'+p+'/package.json').version.startsWith('8.')) { console.error('Capacitor version mismatch: @capacitor/'+p); process.exit(1) } }"
           if [ ! -d "android" ]; then
             npx cap add android
           fi
