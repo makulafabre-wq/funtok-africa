@@ -17,10 +17,10 @@ import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/upload")({
   head: () => ({ meta: [
-    { title: "Post a video — Funtok" },
-    { name: "description", content: "Record with filters, add your music and post videos to Funtok." },
-    { property: "og:title", content: "Post a video — Funtok" },
-    { property: "og:description", content: "Record with filters, add your music and post videos to Funtok." },
+    { title: "Post a video — Streamy" },
+    { name: "description", content: "Record with filters, add your music and post videos to Streamy." },
+    { property: "og:title", content: "Post a video — Streamy" },
+    { property: "og:description", content: "Record with filters, add your music and post videos to Streamy." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }),
   validateSearch: (s: Record<string, unknown>): { sound?: string } => typeof s["sound"] === "string" ? { sound: s["sound"].slice(0,100) } : {},

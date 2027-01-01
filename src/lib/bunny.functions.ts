@@ -4,7 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 /** Creates an empty Bunny video and returns a short-lived signature so the browser can upload directly via TUS. */
 export const createUploadTicket = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { title: string }) => ({ title: String(input.title ?? "Funtok video").slice(0, 120) }))
+  .inputValidator((input: { title: string }) => ({ title: String(input.title ?? "Streamy video").slice(0, 120) }))
   .handler(async ({ data, context }) => {
     const apiKey = process.env["BUNNY_API_KEY"];
     const libraryId = process.env["BUNNY_LIBRARY_ID"] ?? "775931";

@@ -9,7 +9,7 @@ export function Logo({ size = "md" }: { size?: "sm" | "md" }) {
         <Sparkle className="h-1/2 w-1/2 fill-primary-foreground text-primary-foreground" />
         <span className="absolute -bottom-1 left-1.5 h-2 w-2 rotate-45 bg-accent" />
       </span>
-      <span className={`font-display font-bold tracking-tight ${size === "sm" ? "text-lg" : "text-2xl"}`}>Funtok</span>
+      <span className={`font-display font-bold tracking-tight ${size === "sm" ? "text-lg" : "text-2xl"}`}>Streamy</span>
     </Link>
   );
 }

@@ -6,10 +6,10 @@ import { Feed } from "@/components/funtok/Feed";
 
 export const Route = createFileRoute("/video/$id")({
   head: () => ({ meta: [
-    { title: "Watch on Funtok" },
-    { name: "description", content: "Watch this video on the Funtok Fun Side." },
-    { property: "og:title", content: "Watch on Funtok" },
-    { property: "og:description", content: "Watch this video on the Funtok Fun Side." },
+    { title: "Watch on Streamy" },
+    { name: "description", content: "Watch this video on the Streamy Fun Side." },
+    { property: "og:title", content: "Watch on Streamy" },
+    { property: "og:description", content: "Watch this video on the Streamy Fun Side." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

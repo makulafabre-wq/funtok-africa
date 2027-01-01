@@ -54,7 +54,7 @@ export function SplashScreen() {
                 : "translate-y-4 opacity-0 scale-95"
             }`}
           >
-            Funtok
+            Streamy
           </h1>
         </div>
 

@@ -1,6 +1,6 @@
 /**
  * AdMob runs only inside the installed Android/iOS app. On the web we fall back to
- * Funtok's own ads from the database so placements still show something.
+ * Streamy's own ads from the database so placements still show something.
  */
 export const ADMOB = {
   appId: (import.meta.env["VITE_ADMOB_APP_ID"] as string) || "ca-app-pub-3877753844959715~4589245523",

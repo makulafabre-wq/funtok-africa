@@ -28,7 +28,7 @@ export function FeedItem({ video, active, prebuffer = false, muted, onToggleMute
   const [soundSheet, setSoundSheet] = useState(false);
   const [shareSheet, setShareSheet] = useState(false);
   const navigate = useNavigate();
-  const soundName = video.sound_name && video.sound_name !== "Original sound" ? video.sound_name : `original sound · ${video.profiles?.username ?? "funtok"}`;
+  const soundName = video.sound_name && video.sound_name !== "Original sound" ? video.sound_name : `original sound · ${video.profiles?.username ?? "streamy"}`;
   useEffect(() => () => { if (heartTimer.current) clearTimeout(heartTimer.current); }, []);
   const [liked, setLiked] = useState(false);
   const [likes, setLikes] = useState(video.likes_count);
@@ -39,7 +39,7 @@ export function FeedItem({ video, active, prebuffer = false, muted, onToggleMute
   const [download, setDownload] = useState<Blob | null>(null);
   const [preparing, setPreparing] = useState(false);
   const downloadVideo = async () => {
-    if (download) { await deliverVideo(download, `funtok-${video.id}.mp4`); return; }
+    if (download) { await deliverVideo(download, `streamy-${video.id}.mp4`); return; }
     setPreparing(true);
     try { setDownload(await prepareVideoDownload(video.bunny_video_id)); }
     catch (error) { toast.error(error instanceof Error ? error.message : "Download failed. Try again."); }
@@ -76,7 +76,7 @@ export function FeedItem({ video, active, prebuffer = false, muted, onToggleMute
   const share = async () => {
     const url = `${window.location.origin}/video/${video.id}`;
     try {
-      if (navigator.share) await navigator.share({ title: "Funtok", text: video.caption, url });
+      if (navigator.share) await navigator.share({ title: "Streamy", text: video.caption, url });
       else { await navigator.clipboard.writeText(url); toast.success("Link copied"); }
       await supabase.rpc("record_share", { _video_id: video.id });
     } catch { /* cancelled */ }
@@ -137,7 +137,7 @@ export function FeedItem({ video, active, prebuffer = false, muted, onToggleMute
         {video.is_trending && rank === undefined && (
           <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-primary-foreground"><Flame className="h-3 w-3" /> Trending in Kampala</span>
         )}
-        <Link to="/profile/$id" params={{ id: video.user_id }} className="block font-bold">@{p?.username ?? "funtok"}</Link>
+        <Link to="/profile/$id" params={{ id: video.user_id }} className="block font-bold">@{p?.username ?? "streamy"}</Link>
         <Caption text={video.caption} />
         <p onClick={() => setSoundSheet(true)} className="pointer-events-auto flex cursor-pointer items-center gap-2 text-xs"><Music2 className="h-3.5 w-3.5 animate-spin-slow" /> {soundName}{video.location ? ` · ${video.location}` : ""}</p>
       </div>
@@ -151,7 +151,7 @@ export function FeedItem({ video, active, prebuffer = false, muted, onToggleMute
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-8 border-secondary bg-card animate-spin-slow"><Avatar url={p?.avatar_url} name={p?.username} size={40} /></div>
             <div className="min-w-0">
               <p className="flex items-center gap-1 font-bold"><Music2 className="h-4 w-4 text-primary" /> <span className="truncate">{soundName}</span></p>
-              <p className="text-sm text-muted-foreground">@{p?.username ?? "funtok"}{video.location ? ` · ${video.location}` : ""}</p>
+              <p className="text-sm text-muted-foreground">@{p?.username ?? "streamy"}{video.location ? ` · ${video.location}` : ""}</p>
             </div>
           </div>
           <Button className="mx-auto mt-5 flex w-full max-w-lg" onClick={() => { setSoundSheet(false); void navigate({ to: "/upload", search: { sound: soundName } }); }}><Music2 />Use this sound</Button>
@@ -161,7 +161,7 @@ export function FeedItem({ video, active, prebuffer = false, muted, onToggleMute
         <SheetContent side="bottom" className="rounded-t-2xl" aria-describedby={undefined}>
           <SheetTitle>Share to</SheetTitle>
           <div className="mx-auto mt-4 grid max-w-lg grid-cols-2 gap-3">
-            <Button variant="secondary" onClick={() => { setShareSheet(false); setSend(true); }}><Send />Funtok chats</Button>
+            <Button variant="secondary" onClick={() => { setShareSheet(false); setSend(true); }}><Send />Streamy chats</Button>
             <Button variant="secondary" onClick={() => { const url = `${window.location.origin}/video/${video.id}`; window.open(`https://wa.me/?text=${encodeURIComponent(`${video.caption ? video.caption + " " : ""}${url}`)}`, "_blank", "noopener"); void supabase.rpc("record_share", { _video_id: video.id }); setShareSheet(false); }}><MessageCircleMore />WhatsApp</Button>
             <Button variant="secondary" onClick={() => { void navigator.clipboard.writeText(`${window.location.origin}/video/${video.id}`).then(() => toast.success("Link copied")).catch(() => toast.error("Couldn't copy link")); }}><Link2 />Copy link</Button>
             <Button variant="secondary" onClick={() => { setShareSheet(false); void share(); }}><Share2 />More…</Button>

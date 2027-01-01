@@ -1,4 +1,7 @@
-# Funtok roadmap
+# Streamy roadmap
+- [x] Rename visible branding, add latest Android download links, and configure successful GitHub builds to publish Streamy.apk as the latest release
+- [x] Verify Streamy desktop/mobile sign-in and feed branding, signed-in Fun/Chat settings download links, and Android release tests
+- [ ] First downloadable Streamy.apk — GitHub currently returns 404; requires a successful GitHub workflow run to create the release asset, then publishing the website changes
 - [x] Implemented Android 7 compatibility packaging from local TanStack SPA code: Capacitor 7/API 24, Chrome 51 legacy scripts/polyfills, CSS lowering, native bridge transpilation and guarded local packaging; four packaging tests pass
 - [x] Rechecked authenticated profile access, login error feedback and public Google broker handoff (302); native Google now opens Android's external browser, existing email confirmation and account security retained
 - [ ] Compile and verify the compatibility APK — requires the Android workflow and an Android 7 phone; no local Android SDK/device is available, and camera/live or real Google return cannot be guaranteed by transpilation or preview testing alone

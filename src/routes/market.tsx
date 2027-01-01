@@ -15,9 +15,9 @@ import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/market")({
   head: () => ({ meta: [
-    { title: "Market — Funtok" },
-    { name: "description", content: "Buy and sell products in Uganda with photos, videos and prices on Funtok Market." },
-    { property: "og:title", content: "Market — Funtok" },
+    { title: "Market — Streamy" },
+    { name: "description", content: "Buy and sell products in Uganda with photos, videos and prices on Streamy Market." },
+    { property: "og:title", content: "Market — Streamy" },
     { property: "og:description", content: "Buy and sell products in Uganda with photos, videos and prices." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

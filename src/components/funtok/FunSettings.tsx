@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AndroidDownload } from "./AndroidDownload";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Settings, LogOut, UploadCloud, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
@@ -24,7 +25,8 @@ export function FunSettings({ me, editProfile }: { me: string; editProfile: () =
           <Button className="w-full" onClick={() => { try { localStorage.setItem(`funtok:fun:${me}:post-defaults`, JSON.stringify(defaults)); toast.success("Fun post defaults saved"); } catch { toast.error("Couldn't save settings on this phone."); } }}>Save Fun defaults</Button>
         </section>
         <section className="flex flex-col gap-2"><Button asChild variant="ghost" className="justify-start"><Link to="/upload"><UploadCloud />Create a Fun post</Link></Button><Button asChild variant="ghost" className="justify-start"><Link to="/market"><ShoppingBag />My marketplace</Link></Button></section>
-        <Button variant="ghost" className="w-full justify-start text-destructive" onClick={async () => { await supabase.auth.signOut(); setOpen(false); void navigate({ to: "/" }); }}><LogOut />Log out of Funtok</Button>
+        <Button variant="ghost" className="w-full justify-start text-destructive" onClick={async () => { await supabase.auth.signOut(); setOpen(false); void navigate({ to: "/" }); }}><LogOut />Log out of Streamy</Button>
+        <AndroidDownload />
       </div>
     </SheetContent></Sheet>
   </>;

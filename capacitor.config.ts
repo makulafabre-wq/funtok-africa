@@ -2,8 +2,8 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "com.funtok.app",
-  appName: "Funtok",
-  webDir: ".output/public"
+  appName: "Streamy",
+  webDir: ".output/public",
   backgroundColor: "#000000",
  android: {
     minWebViewVersion: 111,

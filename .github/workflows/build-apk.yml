@@ -1,4 +1,4 @@
-name: Build Funtok Android APK
+name: Build Streamy Android APK
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -296,7 +296,7 @@ jobs:
 
           const config: CapacitorConfig = {
             appId: "com.funtok.app",
-            appName: "Funtok",
+            appName: "Streamy",
             webDir: ".output/public",
             backgroundColor: "#000000",
             android: {
@@ -382,7 +382,7 @@ jobs:
             <defs><linearGradient id="brand"><stop stop-color="#a478ff"/><stop offset="1" stop-color="#fb2c5f"/></linearGradient></defs>
             <rect x="444" y="780" width="192" height="192" rx="56" fill="url(#brand)"/>
             <path d="M540 812 L560 856 L604 876 L560 896 L540 940 L520 896 L476 876 L520 856 Z" fill="#ffffff"/>
-            <text x="540" y="1050" text-anchor="middle" font-family="sans-serif" font-size="72" font-weight="bold" fill="#ffffff">Funtok</text>
+            <text x="540" y="1050" text-anchor="middle" font-family="sans-serif" font-size="72" font-weight="bold" fill="#ffffff">Streamy</text>
           </svg>
           SPLASH_SVG
 
@@ -609,8 +609,25 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
+      - name: Name Android download
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Streamy.apk
+
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Streamy-Android
+          path: android/app/build/outputs/apk/debug/Streamy.apk
+
+
+      - name: Publish latest Streamy Android download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="streamy-build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" \
+            android/app/build/outputs/apk/debug/Streamy.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Streamy Android build ${GITHUB_RUN_NUMBER}" \
+            --notes "Latest Streamy Android APK. Built from commit ${GITHUB_SHA}." \
+            --latest

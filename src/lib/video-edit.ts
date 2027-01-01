@@ -83,7 +83,7 @@ export async function exportVideo(file: File, options: { filter: string; speed: 
     const blob = new Blob(chunks, { type });
     if (!blob.size) throw new Error("No edited video was produced. Please try again.");
     options.onProgress(100);
-    return new File([blob], `funtok-edited.${type.includes("mp4") ? "mp4" : "webm"}`, { type });
+    return new File([blob], `streamy-edited.${type.includes("mp4") ? "mp4" : "webm"}`, { type });
   } finally {
     cancelAnimationFrame(frame);
     video.pause();

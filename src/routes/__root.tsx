@@ -87,11 +87,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#000000" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-      { title: "Funtok — Videos, chat and live" },
-      { name: "description", content: "Watch Uganda's short videos, chat with friends and go live on Funtok." },
-      { name: "author", content: "Funtok" },
-      { property: "og:title", content: "Funtok — Videos, chat and live" },
-      { property: "og:description", content: "Watch videos, chat with friends and go live on Funtok." },
+      { title: "Streamy — Videos, chat and live" },
+      { name: "description", content: "Watch Uganda's short videos, chat with friends and go live on Streamy." },
+      { name: "author", content: "Streamy" },
+      { property: "og:title", content: "Streamy — Videos, chat and live" },
+      { property: "og:description", content: "Watch videos, chat with friends and go live on Streamy." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -100,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
@@ -138,7 +138,7 @@ function RootComponent() {
 
   useEffect(() => registerNativeOAuthListener({
     onSignedIn: () => {
-      toast.success("Welcome to Funtok!");
+      toast.success("Welcome to Streamy!");
       void router.navigate({ to: "/" });
     },
     onError: (message) => toast.error(message),

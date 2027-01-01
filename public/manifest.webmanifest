@@ -1,6 +1,6 @@
 {
-  "name": "Funtok",
-  "short_name": "Funtok",
+  "name": "Streamy",
+  "short_name": "Streamy",
   "id": "com.funtok.app",
   "description": "Fun Side videos and Chat Side messages — made in Kampala.",
   "start_url": "/",
@@ -8,5 +8,5 @@
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "icons": [{ "src": "/favicon.ico", "sizes": "64x64", "type": "image/x-icon" }]
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

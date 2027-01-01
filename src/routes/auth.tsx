@@ -1,4 +1,5 @@
 import { BannerAd } from "@/components/funtok/Ads";
+import { AndroidDownload } from "@/components/funtok/AndroidDownload";
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Capacitor } from "@capacitor/core";
@@ -13,10 +14,10 @@ import { authReturnUrl, signInWithNativeGoogle } from "@/lib/native-oauth";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Funtok" },
-      { name: "description", content: "Sign in to Funtok to post, like and chat." },
-      { property: "og:title", content: "Sign in — Funtok" },
-      { property: "og:description", content: "Sign in to Funtok to post, like and chat." },
+      { title: "Sign in — Streamy" },
+      { name: "description", content: "Sign in to Streamy to post, like and chat." },
+      { property: "og:title", content: "Sign in — Streamy" },
+      { property: "og:description", content: "Sign in to Streamy to post, like and chat." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -83,7 +84,7 @@ function AuthPage() {
           return;
         }
         if (data.session) {
-          toast.success("Welcome to Funtok!");
+          toast.success("Welcome to Streamy!");
           await navigate({ to: "/" });
         } else {
           setConfirmationEmail(cleanEmail);
@@ -134,7 +135,7 @@ function AuthPage() {
         return;
       }
       if (result.redirected) return;
-      toast.success("Welcome to Funtok!");
+      toast.success("Welcome to Streamy!");
       await navigate({ to: "/" });
     } catch (err: unknown) {
       toast.error(authFeedback({ message: err instanceof Error ? err.message : "Google sign-in failed" }));
@@ -151,7 +152,7 @@ function AuthPage() {
           <h1 className="text-2xl font-bold text-foreground">Check your email</h1>
           <p className="text-sm leading-6 text-muted-foreground">
             We sent a confirmation link to <span className="font-semibold text-foreground">{confirmationEmail}</span>.
-            Open it to finish creating your account, then Funtok will sign you in.
+            Open it to finish creating your account, then Streamy will sign you in.
           </p>
           <p className="text-xs text-muted-foreground">If it isn't in your inbox, check spam or junk.</p>
         </div>
@@ -168,6 +169,7 @@ function AuthPage() {
           >
             Back to sign in
           </Button>
+          <AndroidDownload />
         </div>
       </main>
     );
@@ -202,9 +204,11 @@ function AuthPage() {
             {busy ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}
           </Button>
           <Button type="button" variant="ghost" disabled={busy} onClick={() => setMode(mode === "in" ? "up" : "in")} className="h-auto w-full whitespace-normal py-2 text-center text-sm text-muted-foreground">
-            {mode === "in" ? "New to Funtok? Create an account" : "Already have an account? Sign in"}
+            {mode === "in" ? "New to Streamy? Create an account" : "Already have an account? Sign in"}
           </Button>
         </form>
+        <AndroidDownload />
+        <p className="text-center text-xs text-muted-foreground">Always the latest Android version.</p>
       </div>
       <div className="w-full max-w-sm"><BannerAd /></div>
     </main>

@@ -8,10 +8,10 @@ import { oauthTokensFromUrl } from "@/lib/native-oauth";
 export const Route = createFileRoute("/auth-callback")({
   head: () => ({
     meta: [
-      { title: "Finishing sign in — Funtok" },
-      { name: "description", content: "Finish signing in to Funtok and return to videos, chat and live." },
-      { property: "og:title", content: "Finishing sign in — Funtok" },
-      { property: "og:description", content: "Finish signing in to Funtok and return to videos, chat and live." },
+      { title: "Finishing sign in — Streamy" },
+      { name: "description", content: "Finish signing in to Streamy and return to videos, chat and live." },
+      { property: "og:title", content: "Finishing sign in — Streamy" },
+      { property: "og:description", content: "Finish signing in to Streamy and return to videos, chat and live." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

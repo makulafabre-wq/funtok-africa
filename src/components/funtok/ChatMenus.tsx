@@ -12,6 +12,7 @@ import { Avatar } from "./Avatar";
 import { ProfilePhotoButton } from "./ProfilePhotoButton";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
+import { AndroidDownload } from "./AndroidDownload";
 
 // Local chat preferences (per device, like WhatsApp settings)
 export function usePref<T>(key: string, initial: T): [T, (v: T) => void] {
@@ -59,8 +60,8 @@ export const textSizeClass = (s: string) => (s === "small" ? "text-xs" : s === "
 
 const invite = async () => {
   const url = window.location.origin;
-  const text = "Let's chat on Funtok! Join, save your number and add me:";
-  if (navigator.share) { try { await navigator.share({ title: "Funtok", text, url }); } catch { /* cancelled */ } }
+  const text = "Let's chat on Streamy! Join, save your number and add me:";
+  if (navigator.share) { try { await navigator.share({ title: "Streamy", text, url }); } catch { /* cancelled */ } }
   else { await navigator.clipboard.writeText(`${text} ${url}`); toast.success("Invite link copied"); }
 };
 
@@ -171,7 +172,7 @@ function SettingsSheet({ me, open, onOpenChange }: { me: string; open: boolean; 
           <div className="relative h-16 w-16"><Avatar url={profile?.chat_avatar_url ?? avatar} name={name} size={64} viewable /><ProfilePhotoButton userId={me} side="chat" /></div>
           <div className="flex-1 space-y-2">
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="w-full rounded-lg bg-secondary px-3 py-2 text-sm outline-none" />
-            <input value={bio} onChange={(e) => setBio(e.target.value)} placeholder="About (e.g. Hey there! I'm on Funtok)" className="w-full rounded-lg bg-secondary px-3 py-2 text-sm outline-none" />
+            <input value={bio} onChange={(e) => setBio(e.target.value)} placeholder="About (e.g. Hey there! I'm on Streamy)" className="w-full rounded-lg bg-secondary px-3 py-2 text-sm outline-none" />
           </div>
         </div>
         <Button onClick={saveProfile} className="mt-2 w-full">Save Chat profile</Button>
@@ -215,8 +216,9 @@ function SettingsSheet({ me, open, onOpenChange }: { me: string; open: boolean; 
         <Row icon={<Info className="h-5 w-5" />} title="Show preview" sub="Show message text in alerts" right={<Switch checked={preview} onCheckedChange={setPreview} />} />
 
         <p className="mt-6 text-xs font-semibold uppercase text-primary">Help</p>
-        <Row icon={<Share2 className="h-5 w-5" />} title="Invite a friend" sub="Share the Funtok link" onClick={invite} />
-        <Row icon={<Info className="h-5 w-5" />} title="About Funtok" sub="Version 1.0 · Made in Kampala 🇺🇬" />
+        <Row icon={<Share2 className="h-5 w-5" />} title="Invite a friend" sub="Share the Streamy link" onClick={invite} />
+        <Row icon={<Info className="h-5 w-5" />} title="About Streamy" sub="Version 1.0 · Made in Kampala 🇺🇬" />
+        <AndroidDownload />
         <Row icon={<LogOut className="h-5 w-5 text-destructive" />} title="Log out" onClick={async () => { await supabase.auth.signOut(); onOpenChange(false); navigate({ to: "/" }); }} />
       </SheetContent>
     </Sheet>

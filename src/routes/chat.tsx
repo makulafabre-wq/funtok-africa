@@ -30,9 +30,9 @@ export const Route = createFileRoute("/chat")({
   validateSearch: (s: Record<string, unknown>): { user?: string | undefined } => ({ user: typeof s["user"] === "string" ? s["user"] : undefined }),
   head: () => ({
     meta: [
-      { title: "Chat Side — Funtok" },
-      { name: "description", content: "Message friends on Funtok and share Fun Side videos right in the chat." },
-      { property: "og:title", content: "Chat Side — Funtok" },
+      { title: "Chat Side — Streamy" },
+      { name: "description", content: "Message friends on Streamy and share Fun Side videos right in the chat." },
+      { property: "og:title", content: "Chat Side — Streamy" },
       { property: "og:description", content: "Message friends and share Fun Side videos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -111,7 +111,7 @@ function ChatSide() {
       if (muted.includes(o) || blocked.includes(o)) continue;
       if (c.id === activeId && document.visibilityState === "visible") continue;
       if (sound) playPing();
-      const name = c.participantInfo?.[o]?.displayName ?? "Funtok";
+      const name = c.participantInfo?.[o]?.displayName ?? "Streamy";
       const body = preview ? c.lastMessage || "New message" : "New message";
       if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") new Notification(name, { body });
       else toast(name, { description: body });
@@ -234,7 +234,7 @@ function PhoneSetup({ me, onDone }: { me: string; onDone: (p: string) => void })
       catch (err) { toast.error((err as Error).message); } finally { setBusy(false); } }}
       className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
       <p className="font-display text-2xl font-bold">Save your number</p>
-      <p className="text-sm text-muted-foreground">Friends add you on Funtok Chat using your phone number.</p>
+      <p className="text-sm text-muted-foreground">Friends add you on Streamy Chat using your phone number.</p>
       <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="+256 7XX XXX XXX" className="w-full max-w-xs rounded-xl bg-secondary px-4 py-3 text-center text-lg outline-none" />
       <button disabled={busy} className="w-full max-w-xs rounded-xl bg-primary py-3 font-semibold text-primary-foreground disabled:opacity-60">{busy ? "Saving…" : "Save & continue"}</button>
     </form>

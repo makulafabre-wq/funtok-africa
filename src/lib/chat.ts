@@ -66,7 +66,7 @@ export async function addContact(me: string, name: string, phone: string) {
   const p = cleanPhone(phone);
   if (!name.trim()) throw new Error("Enter a name");
   const { data: uid } = await supabase.rpc("find_user_by_phone", { _phone: p });
-  if (!uid) throw new Error("This number isn't on Funtok yet. Share the Funtok link with them!");
+  if (!uid) throw new Error("This number isn't on Streamy yet. Share the Streamy link with them!");
   if (uid === me) throw new Error("That's your own number");
   const { error } = await supabase.from("contacts").upsert(
     { owner_id: me, contact_user_id: uid as string, name: name.trim().slice(0, 60), phone: p },

@@ -7,6 +7,17 @@ import { compileAndroidCss } from './android-css.mjs';
 import { androidVariables, androidBridgeSource } from './prepare-android.mjs';
 import { packageApk } from './package-apk.mjs';
 
+test('successful Android builds publish Streamy.apk as the latest GitHub release', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/build-apk.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /contents: write/);
+  assert.match(workflow, /cp android\/app\/build\/outputs\/apk\/debug\/app-debug\.apk android\/app\/build\/outputs\/apk\/debug\/Streamy\.apk/);
+  assert.match(workflow, /GH_TOKEN: \$\{\{ github.token \}\}/);
+  assert.match(workflow, /gh release create "\$tag"/);
+  assert.match(workflow, /--latest/);
+  assert.ok(workflow.indexOf('Publish latest Streamy Android download') > workflow.indexOf('./gradlew assembleDebug'));
+  assert.match(workflow, /appId: "com.funtok.app"/);
+});
+
 test('Android 7 is the minimum install target (API 24)', () => {
   assert.equal(androidVariables('ext { minSdkVersion = 23 }'), 'ext { minSdkVersion = 24 }');
   assert.throws(() => androidVariables('ext {}'));

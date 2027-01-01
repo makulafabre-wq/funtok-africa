@@ -85,7 +85,7 @@ export function FeedAdCard({
     const url = ad.cta_link || window.location.href;
     try {
       if (navigator.share) {
-        await navigator.share({ title: ad.title, text: `Check out ${ad.title} on Funtok`, url });
+        await navigator.share({ title: ad.title, text: `Check out ${ad.title} on Streamy`, url });
       } else {
         await navigator.clipboard.writeText(url);
         toast.success("Ad link copied to clipboard");
@@ -117,7 +117,7 @@ export function FeedAdCard({
         </div>
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-b from-card to-background">
-          <p className="font-display text-lg text-muted-foreground">Sponsored by {ad?.title ?? "Funtok"}</p>
+          <p className="font-display text-lg text-muted-foreground">Sponsored by {ad?.title ?? "Streamy"}</p>
         </div>
       )}
 
@@ -218,13 +218,13 @@ export function FeedAdCard({
 
         {/* Caption */}
         <p className="text-sm font-medium leading-snug line-clamp-2 text-white/95">
-          {ad?.title ?? "Check out this sponsored offer on Funtok"}
+          {ad?.title ?? "Check out this sponsored offer on Streamy"}
         </p>
 
         {/* Sound row */}
         <div className="flex items-center gap-2 text-xs text-white/80">
           <Music2 className="h-3.5 w-3.5 animate-spin-slow text-primary" />
-          <span className="truncate">Promoted Sound · {ad?.title ?? "Funtok Sponsored"}</span>
+          <span className="truncate">Promoted Sound · {ad?.title ?? "Streamy Sponsored"}</span>
         </div>
 
         {/* TikTok Style Interactive CTA Button */}
@@ -299,7 +299,7 @@ export function HouseAdOverlay({ seconds, title, onDone, onClose }: { seconds: n
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-background p-6 text-center">
       <span className="rounded bg-secondary px-2 py-0.5 text-xs text-muted-foreground">{title}</span>
-      <p className="font-display text-2xl font-bold">{ad?.title ?? "Advertise on Funtok"}</p>
+      <p className="font-display text-2xl font-bold">{ad?.title ?? "Advertise on Streamy"}</p>
       {ad && (
         <button onClick={() => openAd(ad)} className="rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground">
           {ad.cta_text}

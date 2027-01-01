@@ -19,10 +19,10 @@ import { FunSettings } from "@/components/funtok/FunSettings";
 export const Route = createFileRoute("/profile/$id")({
   head: () => ({
     meta: [
-      { title: "Creator profile — Funtok" },
-      { name: "description", content: "Watch this creator's videos on Funtok." },
-      { property: "og:title", content: "Creator profile — Funtok" },
-      { property: "og:description", content: "Watch this creator's videos on Funtok." },
+      { title: "Creator profile — Streamy" },
+      { name: "description", content: "Watch this creator's videos on Streamy." },
+      { property: "og:title", content: "Creator profile — Streamy" },
+      { property: "og:description", content: "Watch this creator's videos on Streamy." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -96,7 +96,7 @@ function Profile() {
 
   const shareProfile = () => {
     if (navigator.share) {
-      navigator.share({ title: p?.display_name || p?.username || "Funtok creator", url: window.location.href }).catch(() => {});
+      navigator.share({ title: p?.display_name || p?.username || "Streamy creator", url: window.location.href }).catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
       toast.success("Profile link copied!");
@@ -161,7 +161,7 @@ function Profile() {
 
           <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
             <Sparkles className="h-3 w-3" />
-            <span>Active on Funtok</span>
+            <span>Active on Streamy</span>
           </div>
         </div>
 

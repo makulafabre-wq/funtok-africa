@@ -33,9 +33,9 @@ export const Route = createFileRoute("/")({
   }),
   head: () => ({
     meta: [
-      { title: "Funtok — Fun Side videos from Kampala" },
+      { title: "Streamy — Fun Side videos from Kampala" },
       { name: "description", content: "Swipe trending short videos from Uganda, then jump to Chat Side to share them with friends." },
-      { property: "og:title", content: "Funtok — Fun Side videos from Kampala" },
+      { property: "og:title", content: "Streamy — Fun Side videos from Kampala" },
       { property: "og:description", content: "Swipe trending short videos from Uganda and share them in chat." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
